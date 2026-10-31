@@ -3,7 +3,6 @@ using UnityEngine.UI;
 using System.IO;
 using System;
 using TMPro;
-using UnityEditor.Rendering;
 
 public class ScreenShotControl : MonoBehaviour
 {

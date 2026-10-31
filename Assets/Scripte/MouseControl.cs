@@ -14,10 +14,12 @@ public class MouseControl : MonoBehaviour
 
     GameObject currentFurniture;
     GameObject trueFurniture;
+    GameObject furnitureGroup;
     private void Start()
     {
         //获取主摄像机位置
         cam = Camera.main;
+        furnitureGroup = GameObject.Find("FurnitureGroup");
     }
     private void Update()
     {
@@ -32,7 +34,7 @@ public class MouseControl : MonoBehaviour
 
                 if (Input.GetMouseButtonDown(0) && hit.collider.CompareTag("Floor"))
                 {
-                    trueFurniture = Instantiate(furniture, hit.point, Quaternion.identity);
+                    trueFurniture = Instantiate(furniture, hit.point, Quaternion.identity,furnitureGroup.transform);
                     Destroy(currentFurniture);
                 }
             }
